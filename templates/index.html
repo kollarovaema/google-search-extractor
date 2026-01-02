@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Search Extractor</title>
+</head>
+<body>
+  <h1>Google Search Extractor</h1>
+  <input id="query" type="text" placeholder="Zadejte klíčové slovo">
+  <button onclick="search()">Vyhledat</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function search() {
+      const q = document.getElementById("query").value;
+      const response = await fetch(`/search?q=${encodeURIComponent(q)}`);
+      const data = await response.json();
+      document.getElementById("result").textContent =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
